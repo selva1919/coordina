@@ -6,14 +6,19 @@ import 'placeholder_screen.dart';
 
 /// Root navigation shell with Material 3 bottom navigation bar.
 class AppShell extends StatefulWidget {
-  const AppShell({super.key});
+  const AppShell({
+    super.key,
+    this.initialIndex = 0,
+  });
+
+  final int initialIndex;
 
   @override
   State<AppShell> createState() => _AppShellState();
 }
 
 class _AppShellState extends State<AppShell> {
-  int _selectedIndex = 0;
+  late int _selectedIndex = widget.initialIndex.clamp(0, 3);
 
   void _selectTab(int index) {
     if (index == _selectedIndex) return;

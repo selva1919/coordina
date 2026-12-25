@@ -1,5 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../widgets/coordina_app_bar.dart';
+import '../widgets/coordina_card.dart';
+
 /// Styled placeholder screen for Coordina sections under active development.
 class PlaceholderScreen extends StatelessWidget {
   const PlaceholderScreen({
@@ -65,45 +68,43 @@ class PlaceholderScreen extends StatelessWidget {
                 ),
                 if (highlights.isNotEmpty) ...[
                   const SizedBox(height: 24),
-                  Card(
-                    child: Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'Coming soon',
-                            style: textTheme.titleSmall?.copyWith(
-                              color: accentColor,
-                              fontWeight: FontWeight.w700,
-                            ),
+                  CoordinaCard(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Coming soon',
+                          style: textTheme.titleSmall?.copyWith(
+                            color: accentColor,
+                            fontWeight: FontWeight.w700,
                           ),
-                          const SizedBox(height: 12),
-                          for (final item in highlights)
-                            Padding(
-                              padding: const EdgeInsets.only(bottom: 10),
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Icon(
-                                    Icons.check_circle_outline_rounded,
-                                    size: 18,
-                                    color: accentColor,
-                                  ),
-                                  const SizedBox(width: 10),
-                                  Expanded(
-                                    child: Text(
-                                      item,
-                                      style: textTheme.bodyMedium?.copyWith(
-                                        color: colorScheme.onSurface,
-                                      ),
+                        ),
+                        const SizedBox(height: 12),
+                        for (final item in highlights)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 10),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Icon(
+                                  Icons.check_circle_outline_rounded,
+                                  size: 18,
+                                  color: accentColor,
+                                ),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: Text(
+                                    item,
+                                    style: textTheme.bodyMedium?.copyWith(
+                                      color: colorScheme.onSurface,
                                     ),
                                   ),
-                                ],
-                              ),
+                                ),
+                              ],
                             ),
-                        ],
-                      ),
+                          ),
+                      ],
                     ),
                   ),
                 ],
@@ -137,7 +138,7 @@ class PlaceholderScreen extends StatelessWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(title)),
+      appBar: CoordinaAppBar(title: title),
       body: content,
     );
   }
