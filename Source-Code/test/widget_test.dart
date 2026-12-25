@@ -1,30 +1,45 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
-
 import 'package:coordina/main.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
+  testWidgets('Coordina home screen renders dashboard and navigates tabs', (
+    WidgetTester tester,
+  ) async {
     await tester.pumpWidget(const MyApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    // Branding & welcome message
+    expect(find.text('COORDINA'), findsOneWidget);
+    expect(find.text('Welcome back, Coordinator'), findsOneWidget);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    // Dashboard metrics
+    expect(find.text('Total Festivals'), findsOneWidget);
+    expect(find.text('Volunteers'), findsOneWidget);
+    expect(find.text('Pending Needs'), findsOneWidget);
+    expect(find.text('Upcoming Events'), findsOneWidget);
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    // Module cards
+    expect(find.text('Festival Plans'), findsOneWidget);
+    expect(find.text('People'), findsWidgets);
+    expect(find.text('Needs'), findsOneWidget);
+    expect(find.text('Journal'), findsOneWidget);
+
+    // Bottom navigation tabs
+    await tester.tap(find.text('Festivals'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text(
+        'Plan schedules, venues, stage timings, and upcoming celebrations across your community.',
+      ),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.text('Profile'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text(
+        'Manage your coordinator profile, theme preferences, and app settings.',
+      ),
+      findsOneWidget,
+    );
   });
 }
